@@ -1,0 +1,26 @@
+name: DigitalPlat Auto Renew 2
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run renewal check
+        env:
+          DIGITALPLAT_API_TOKEN: ${{ secrets.DIGITALPLAT_API_TOKEN_2 }}
+          DIGITALPLAT_DOMAINS: ${{ secrets.DIGITALPLAT_DOMAINS_2 }}
+        run: python scripts/digitalplat_auto_renew.py --renew-window-days 120 --summary-file "$GITHUB_STEP_SUMMARY"
