@@ -6,7 +6,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: digitalplat-auto-renew-2
+  cancel-in-progress: false
 
 jobs:
   renew:
@@ -23,4 +27,16 @@ jobs:
         env:
           DIGITALPLAT_API_TOKEN: ${{ secrets.DIGITALPLAT_API_TOKEN_2 }}
           DIGITALPLAT_DOMAINS: ${{ secrets.DIGITALPLAT_DOMAINS_2 }}
-        run: python scripts/digitalplat_auto_renew.py --renew-window-days 120 --summary-file "$GITHUB_STEP_SUMMARY"
+        run: python scripts/digitalplat_auto_renew.py --state state/domains-state-2.json
+      - name: Commit state changes
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state/domains-state-2.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/domains-state-2.json
+            git commit -m "chore: update DigitalPlat renewal state 2"
+            git push
+          else
+            echo "No state changes to commit."
+          fi
