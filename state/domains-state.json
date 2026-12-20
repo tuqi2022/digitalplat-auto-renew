@@ -1,14 +1,14 @@
 {
   "domains": {
-    "r*********l.dpdns.org": {
-      "expiry_date": "2027-11-20",
-      "days_remaining": 341,
+    "b**k.dpdns.org": {
+      "expiry_date": "2027-12-20",
+      "days_remaining": 365,
       "renew_before_days": 120,
       "lifecycle_type": "permanent",
       "status": "ok",
       "last_action": "permanent",
-      "checked_at": "2026-12-14T20:50:32+00:00"
+      "checked_at": "2026-12-20T05:44:34+00:00"
     }
   },
-  "last_run_at": "2026-12-14T20:50:32+00:00"
+  "last_run_at": "2026-12-20T05:44:34+00:00"
 }
