@@ -2,31 +2,31 @@
   "domains": {
     "t*d.qd.je": {
       "expiry_date": "2027-05-04",
-      "days_remaining": 135,
+      "days_remaining": 134,
       "renew_before_days": 120,
       "lifecycle_type": "permanent",
       "status": "ok",
       "last_action": "permanent",
-      "checked_at": "2026-12-20T06:07:34+00:00"
+      "checked_at": "2026-12-21T10:46:40+00:00"
     },
     "t*z.qzz.io": {
       "expiry_date": "2027-05-04",
-      "days_remaining": 135,
+      "days_remaining": 134,
       "renew_before_days": 120,
       "lifecycle_type": "permanent",
       "status": "ok",
       "last_action": "permanent",
-      "checked_at": "2026-12-20T06:07:34+00:00"
+      "checked_at": "2026-12-21T10:46:40+00:00"
     },
     "t******2.dpdns.org": {
       "expiry_date": "2027-05-08",
-      "days_remaining": 139,
+      "days_remaining": 138,
       "renew_before_days": 120,
       "lifecycle_type": "permanent",
       "status": "ok",
       "last_action": "permanent",
-      "checked_at": "2026-12-20T06:07:34+00:00"
+      "checked_at": "2026-12-21T10:46:40+00:00"
     }
   },
-  "last_run_at": "2026-12-20T06:07:34+00:00"
+  "last_run_at": "2026-12-21T10:46:40+00:00"
 }
